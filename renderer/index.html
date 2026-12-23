@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- The page loads only its own files and talks only to the Plan-It server.
+     Inline style attributes are how the gauges size themselves; the one inline
+     script is the import map, allowed by its hash (recompute it if it changes). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-59J+wcUYn7YmMyaPIMPO9sTxdfej0LD9lvVf4+HpQss='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<title>Plan-It</title>
+<link rel="stylesheet" href="fonts/fonts.css" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+  }
+}
+</script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Left rail -->
+  <aside class="rail">
+    <h1 class="wordmark">PLAN-IT</h1>
+    <p class="tagline">orbital visualizer</p>
+    <div class="status">
+      <span class="dot" id="conn-dot"></span>
+      <span id="conn-label">connecting…</span>
+      <button id="refresh-btn" class="ghost-btn tiny" title="Reload the visualizer">Refresh</button>
+    </div>
+    <div class="rail-label">sessions</div>
+    <div class="sessions" id="session-list"></div>
+    <div class="rail-meta" id="session-meta"></div>
+    <div class="console" id="console"></div>
+    <div class="console" id="usage"></div>
+    <button id="demo-btn" class="ghost-btn">Run demo flight</button>
+    <p class="hint">Click the sun or a planet to scope the feed and instruments to it; click empty space to clear.<br/>Drag to orbit · scroll to zoom.</p>
+  </aside>
+
+  <!-- Effects overlay: shooting-star "needs input" indicator -->
+  <canvas id="fx"></canvas>
+
+  <!-- Dialogue drawer -->
+  <aside class="drawer" id="drawer">
+    <header class="drawer-head">
+      <div class="chips" id="agent-chips"></div>
+      <button id="drawer-toggle" class="ghost-btn small">Hide feed</button>
+    </header>
+    <div class="feed" id="feed">
+      <div class="feed-empty" id="feed-empty">
+        Waiting for signals. Local Claude Code sessions are detected
+        automatically — start one anywhere, or run the demo flight.
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

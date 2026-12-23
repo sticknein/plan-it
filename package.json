@@ -1,0 +1,45 @@
+{
+  "name": "plan-it",
+  "version": "0.2.0",
+  "description": "Live 3D solar system visualization of your Claude Code sessions — watch agents work in realtime",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "dist": "electron-builder --mac"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "three": "^0.170.0"
+  },
+  "build": {
+    "appId": "io.github.sticknein.plan-it",
+    "productName": "Plan-It",
+    "electronLanguages": ["en"],
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "category": "public.app-category.developer-tools",
+      "identity": null
+    },
+    "files": [
+      "main.js",
+      "server.js",
+      "renderer/**",
+      "package.json"
+    ]
+  }
+}

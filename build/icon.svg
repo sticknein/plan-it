@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- App icon source (build/icon.png is rendered from this): an 824px tile centred on a 1024px canvas, per macOS icon proportions -->
+  <g transform="translate(100 100) scale(1.609375)">
+  <rect width="512" height="512" rx="112" fill="#0a0918"/>
+  <!-- sun -->
+  <circle cx="256" cy="216" r="86" fill="#ffb454"/>
+  <circle cx="256" cy="216" r="86" fill="none" stroke="#ff9a3c" stroke-width="10" opacity="0.7"/>
+  <circle cx="256" cy="216" r="120" fill="none" stroke="#ffb454" stroke-width="6" opacity="0.25"/>
+  <!-- orbiting planet -->
+  <circle cx="256" cy="216" r="158" fill="none" stroke="#c86bfa" stroke-width="5" opacity="0.45"/>
+  <circle cx="392" cy="140" r="26" fill="#6fe7dd"/>
+  <!-- gauge bar -->
+  <rect x="96" y="398" width="320" height="34" rx="17" fill="#1b1440"/>
+  <rect x="96" y="398" width="212" height="34" rx="17" fill="#6fe7dd"/>
+  </g>
+</svg>
